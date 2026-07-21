@@ -1,0 +1,362 @@
+html {
+    scroll-behavior: smooth;
+}
+:root {
+    --bg-color: #121212;
+    --surface-color: #1e1e1e;
+    --header-color: #1f1f1f;
+    --text-color: #e0e0e0;
+    /* Updated color palette for a yellow/gold theme on dark mode */
+    --primary-color: #ffd700; /* golden yellow for titles and headings */
+    --secondary-color: #ffcc33; /* complementary yellow tone for links and accents */
+}
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    /* Provide a fallback background color to prevent white flashes when scrolling */
+    background-color: var(--bg-color);
+    /* Set a galaxy background image with a dark gradient overlay. The first layer adds a semi‑transparent dark gradient
+       over the image to ensure text remains readable while still showing the yellowish stars beneath. */
+    background:
+        linear-gradient(135deg, rgba(18, 18, 18, 0.8) 0%, rgba(26, 26, 26, 0.8) 50%, rgba(16, 16, 16, 0.8) 100%),
+        url('galaxy_dim.png') center/cover no-repeat;
+    /* Keep the background fixed so it doesn't create white gaps when scrolling */
+    background-attachment: fixed;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+header {
+    background-color: var(--header-color);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+nav {
+    margin-top: 10px;
+}
+nav a {
+    color: var(--secondary-color);
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+nav a:hover {
+    color: var(--primary-color);
+}
+nav a.active .icon {
+    color: var(--primary-color);
+}
+
+/* Add hover scaling effect for navigation icons in the header only */
+header nav .icon {
+    transition: transform 0.25s ease;
+}
+header nav .icon:hover {
+    transform: scale(1.4);
+}
+/* Icon styling for navigation and headings */
+.icon {
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--primary-color);
+    display: inline-block;
+}
+/* Larger icon for the main header */
+.icon-header {
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--primary-color);
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.4em;
+}
+/* Section title inside cards: icon and text */
+.section-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.section-title .icon {
+    margin-right: 0.5em;
+}
+.section-title .title-text {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+/* Tagline inside the header */
+.tagline {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+    vertical-align: middle;
+    /* Reduce the space between the robot icon and the tagline */
+    margin-left: 0.3em;
+}
+
+section {
+    padding: 40px 4%;
+}
+h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+/* Experience section styling */
+.job {
+    margin-bottom: 28px;
+}
+.job:last-child {
+    margin-bottom: 0;
+}
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+}
+.job-title {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.15rem;
+}
+.job-title .company {
+    color: var(--secondary-color);
+    font-weight: normal;
+}
+.job-dates {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+.job-summary {
+    margin: 4px 0 0 0;
+    color: var(--text-color);
+}
+.job-project {
+    margin-top: 14px;
+}
+.job-project h4 {
+    margin: 0 0 6px 0;
+    color: var(--secondary-color);
+    font-size: 1rem;
+}
+
+/* Skills section styling */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px 24px;
+}
+.skill-category strong {
+    color: var(--primary-color);
+}
+
+/* Education section styling */
+.edu-entry {
+    margin-bottom: 14px;
+}
+.edu-entry:last-child {
+    margin-bottom: 0;
+}
+.edu-title {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+.edu-meta {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+footer {
+    background-color: var(--header-color);
+    color: #aaaaaa;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+/*
+ * Glass card
+ *
+ * A reusable class that applies a frosted glass appearance to any element.  The
+ * effect combines a semi‑transparent background with a CSS backdrop blur and a
+ * subtle border and shadow. These properties mimic the frosted
+ * glass look seen in modern UI designs. Use this class on
+ * sections or cards to add depth while maintaining readability.
+ */
+.glass-card {
+    /* Increase transparency so the galaxy background is more visible */
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 32px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Profile image and details */
+.profile-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+/* Flip card container for profile image */
+.flip-card {
+    /* Circular glass frame that surrounds the robot icon and profile photo */
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    width: 160px;
+    height: 160px;
+    perspective: 1000px;
+    margin: 0 auto;
+    border-radius: 50%;
+    /* No padding so the circular border matches the image radius */
+}
+
+/* Inner wrapper that houses the front and back of the card */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    border-radius: 50%;
+}
+
+/* Rotate the inner card on hover */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Front and back faces of the card */
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 3rem;
+}
+
+/* The back face should display the profile image */
+.flip-card-back {
+    transform: rotateY(180deg);
+    overflow: hidden;
+}
+
+.flip-card-back img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+/* Layout and styling for the front content: icon and reveal text */
+.flip-card-front .front-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Ensure the robot icon inside the flip card is centered horizontally by removing side margin
+   and resizing it specifically for the card. The global icon-header rule adds a margin-right
+   which would otherwise push the icon off-center. */
+.flip-card-front .icon-header {
+    margin-right: 0;
+    font-size: 3rem;
+}
+
+.flip-card-front .reveal-text {
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+    margin-top: 0.4em;
+}
+/* Reduce spacing between name and location in the profile section */
+.profile-container h3,
+.profile-container p {
+    margin: 0.3em 0;
+}
+.profile-container .contact-links {
+    margin-top: 0.2em;
+}
+
+/* Style for contact icons in the profile section */
+.contact-icon {
+    color: var(--secondary-color);
+    font-size: 1.4rem;
+    margin: 0 0.3em;
+    text-decoration: none;
+}
+.contact-icon:hover {
+    color: var(--primary-color);
+}
+
+/* Back to top floating button */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background: var(--primary-color);
+    color: var(--bg-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    transition: background-color 0.3s;
+}
+.back-to-top:hover {
+    background: var(--secondary-color);
+}
+
+/* Animate the tagline so that words appear one after another. Each word starts invisible and fades in after a staggered delay. */
+.tagline .word {
+    opacity: 0;
+    display: inline-block;
+    /* Fade words in and out continuously */
+    animation: wordCycle 2.5s infinite;
+}
+
+/* Stagger the appearance of each word */
+.tagline .word:nth-child(1) { animation-delay: 0s; }
+.tagline .word:nth-child(2) { animation-delay: 0.5s; }
+.tagline .word:nth-child(3) { animation-delay: 1s; }
+.tagline .word:nth-child(4) { animation-delay: 1.5s; }
+.tagline .word:nth-child(5) { animation-delay: 2s; }
+.tagline .word:nth-child(6) { animation-delay: 2.5s; }
+
+@keyframes wordCycle {
+    /* Words are invisible at the start */
+    0%, 40% { opacity: 0; }
+    /* Fade in around halfway */
+    50%, 80% { opacity: 1; }
+    /* Fade out toward the end to prepare for next cycle */
+    90%, 100% { opacity: 0; }
+}
